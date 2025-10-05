@@ -1,1 +1,11 @@
-<p>register works!</p>
+<div class="register-container">
+  <h2>Register</h2>
+  <form (ngSubmit)="register()" #regForm="ngForm">
+    <input type="text" [(ngModel)]="name" name="name" placeholder="Name" required />
+    <input type="email" [(ngModel)]="email" name="email" placeholder="Email" required />
+    <input type="password" [(ngModel)]="password" name="password" placeholder="Password" required />
+    <input type="tel" [(ngModel)]="tel" name="tel" placeholder="Phone number" />
+    <textarea [(ngModel)]="address" name="address" placeholder="Address"></textarea>
+    <button type="submit" [disabled]="regForm.invalid">Register</button>
+  </form>
+</div>
