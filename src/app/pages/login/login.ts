@@ -9,7 +9,7 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './login.html',
-  styleUrls: ['./login.scss']
+  styleUrls: ['./login.scss'],
 })
 export class Login {
   email = '';
@@ -48,32 +48,35 @@ export class Login {
       }
 
       // ✅ เก็บข้อมูลลง session
-      sessionStorage.setItem('user', JSON.stringify({
-        email: userData.email,
-        name: userData.name,
-        tel: userData.tel,
-        address: userData.address,
-        profileFilename: userData.profileFilename,
-        role: userData.role
-      }));
+      sessionStorage.setItem(
+        'user',
+        JSON.stringify({
+          email: userData.email,
+          name: userData.name,
+          tel: userData.tel,
+          address: userData.address,
+          profileFilename: userData.profileFilename,
+          role: userData.role,
+        })
+      );
 
       // ✅ แสดงสถานะว่าเป็น Admin หรือ User
-      const roleName = userData.role === 'admin' ? 'ผู้ดูแลระบบ (Admin)' : 'ผู้ใช้ทั่วไป (User)';
+      const roleName =
+        userData.role === 'admin'
+          ? 'ผู้ดูแลระบบ (Admin)'
+          : 'ผู้ใช้ทั่วไป (User)';
       this.successMessage = `เข้าสู่ระบบสำเร็จ! คุณคือ ${roleName}`;
 
       // ✅ ตรวจสอบ address และ role เพื่อนำทาง
       setTimeout(() => {
-        if (!userData.address || userData.address.trim() === '') {
-          this.router.navigate(['/complete-profile']);
-        } else if (userData.role === 'admin') {
-          this.router.navigate(['/dashboarduser']);
-        } else if (userData.role === 'user') {
+        if (userData.role === 'admin') {
           this.router.navigate(['/dashboardadmin']);
+        } else if (userData.role === 'user') {
+          this.router.navigate(['/dashboarduser']);
         } else {
           this.router.navigate(['/']);
         }
-      }, 2000); // ⏱ หน่วง 2 วินาทีเพื่อให้เห็นข้อความก่อนเปลี่ยนหน้า
-
+      }, 2000);
     } catch (error) {
       console.error(error);
       this.errorMessage = 'เกิดข้อผิดพลาด กรุณาลองใหม่';
