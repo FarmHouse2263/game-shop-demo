@@ -1,0 +1,24 @@
+<div class="profile-page">
+  <div class="header">
+    <!-- 🔙 ปุ่มย้อนกลับ -->
+    <button class="back-btn" (click)="goBack()">⬅ Back</button>
+    <h1>MY PROFILE</h1>
+  </div>
+
+  <div class="profile-box">
+    <div class="profile-image" (click)="fileInput.click()">
+      <img [src]="profileUrl || 'assets/default-avatar.png'" alt="Profile" />
+    </div>
+    <p class="change-text" (click)="fileInput.click()">Change profile</p>
+    <input type="file" #fileInput accept="image/*" hidden (change)="onFileSelected($event)" />
+
+    <form (ngSubmit)="saveProfile()" #profileForm="ngForm">
+      <input type="email" [(ngModel)]="user.email" name="email" placeholder="Email" required />
+      <input type="text" [(ngModel)]="user.name" name="name" placeholder="Name" required />
+      <input type="text" [(ngModel)]="user.tel" name="tel" placeholder="Phone" />
+      <textarea [(ngModel)]="user.address" name="address" placeholder="Address"></textarea>
+
+      <button type="submit" [disabled]="profileForm.invalid">Save Changes</button>
+    </form>
+  </div>
+</div>

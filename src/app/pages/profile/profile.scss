@@ -1,0 +1,121 @@
+.profile-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to bottom, #5b2c83, #2c1e4a);
+  align-items: center;
+  justify-content: flex-start;
+  font-family: 'Poppins', sans-serif;
+
+  .header {
+    position: relative;
+    background-color: #dcdcdc;
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+    h1 {
+      font-size: 2rem;
+      color: #4c2a80;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .back-btn {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #4c2a80;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+
+      &:hover {
+        color: #000;
+        transform: translateY(-50%) scale(1.05);
+      }
+    }
+  }
+
+  .profile-box {
+    margin-top: 60px;
+    background: transparent;
+    text-align: center;
+
+    .profile-image {
+      width: 100px;
+      height: 100px;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0 auto;
+
+      img {
+        width: 90%;
+        border-radius: 6px;
+      }
+    }
+
+    .change-text {
+      color: #ccc;
+      margin-top: 5px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+
+      input,
+      textarea {
+        width: 250px;
+        padding: 10px;
+        margin: 7px 0;
+        border-radius: 6px;
+        border: none;
+        outline: none;
+        font-size: 0.95rem;
+      }
+
+      textarea {
+        resize: none;
+        height: 80px;
+      }
+
+      button {
+        margin-top: 15px;
+        width: 250px;
+        padding: 10px;
+        background: black;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+
+        &:hover {
+          background: #3b2a5a;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}

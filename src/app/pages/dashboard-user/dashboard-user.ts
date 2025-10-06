@@ -13,4 +13,7 @@ export class DashboardUser {
     sessionStorage.removeItem('user'); // ลบข้อมูล session
     this.router.navigate(['/login']); // กลับไปหน้า login
   }
+  goToProfile() {
+    this.router.navigate(['/profile']);
+  }
 }
