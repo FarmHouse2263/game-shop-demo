@@ -47,17 +47,32 @@ export class Login {
         return;
       }
 
+      // ✅ เก็บข้อมูลลง session
       sessionStorage.setItem('user', JSON.stringify({
         email: userData.email,
         name: userData.name,
         tel: userData.tel,
         address: userData.address,
-        profileFilename: userData.profileFilename
+        profileFilename: userData.profileFilename,
+        role: userData.role
       }));
 
-      this.successMessage = 'เข้าสู่ระบบสำเร็จ!';
-      
-      setTimeout(() => this.router.navigate(['/']), 1000);
+      // ✅ แสดงสถานะว่าเป็น Admin หรือ User
+      const roleName = userData.role === 'admin' ? 'ผู้ดูแลระบบ (Admin)' : 'ผู้ใช้ทั่วไป (User)';
+      this.successMessage = `เข้าสู่ระบบสำเร็จ! คุณคือ ${roleName}`;
+
+      // ✅ ตรวจสอบ address และ role เพื่อนำทาง
+      setTimeout(() => {
+        if (!userData.address || userData.address.trim() === '') {
+          this.router.navigate(['/complete-profile']);
+        } else if (userData.role === 'admin') {
+          this.router.navigate(['/admin-dashboard']);
+        } else if (userData.role === 'user') {
+          this.router.navigate(['/user-home']);
+        } else {
+          this.router.navigate(['/']);
+        }
+      }, 2000); // ⏱ หน่วง 2 วินาทีเพื่อให้เห็นข้อความก่อนเปลี่ยนหน้า
 
     } catch (error) {
       console.error(error);
