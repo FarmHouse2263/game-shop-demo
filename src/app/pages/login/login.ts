@@ -66,9 +66,9 @@ export class Login {
         if (!userData.address || userData.address.trim() === '') {
           this.router.navigate(['/complete-profile']);
         } else if (userData.role === 'admin') {
-          this.router.navigate(['/admin-dashboard']);
+          this.router.navigate(['/dashboarduser']);
         } else if (userData.role === 'user') {
-          this.router.navigate(['/user-home']);
+          this.router.navigate(['/dashboardadmin']);
         } else {
           this.router.navigate(['/']);
         }
