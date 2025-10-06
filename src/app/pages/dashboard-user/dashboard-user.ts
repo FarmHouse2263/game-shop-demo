@@ -10,8 +10,8 @@ import { Router } from '@angular/router';
 export class DashboardUser {
   constructor(private router: Router){}
    logout() {
-    sessionStorage.removeItem('user'); // ลบข้อมูล session
-    this.router.navigate(['/login']); // กลับไปหน้า login
+    sessionStorage.removeItem('user');
+    this.router.navigate(['/login']);
   }
   goToProfile() {
     this.router.navigate(['/profile']);

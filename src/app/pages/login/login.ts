@@ -47,7 +47,7 @@ export class Login {
         return;
       }
 
-      // ✅ เก็บข้อมูลลง session
+
       sessionStorage.setItem(
         'user',
         JSON.stringify({
@@ -60,14 +60,14 @@ export class Login {
         })
       );
 
-      // ✅ แสดงสถานะว่าเป็น Admin หรือ User
+
       const roleName =
         userData.role === 'admin'
           ? 'ผู้ดูแลระบบ (Admin)'
           : 'ผู้ใช้ทั่วไป (User)';
       this.successMessage = `เข้าสู่ระบบสำเร็จ! คุณคือ ${roleName}`;
 
-      // ✅ ตรวจสอบ address และ role เพื่อนำทาง
+
       setTimeout(() => {
         if (userData.role === 'admin') {
           this.router.navigate(['/dashboardadmin']);

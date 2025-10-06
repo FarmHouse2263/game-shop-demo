@@ -27,14 +27,13 @@ export class Profile implements OnInit {
       this.user = JSON.parse(stored);
 
       if (this.user.profileFilename) {
-        // ✅ ตรวจสอบให้แน่ใจว่ามี ":" หลัง IP ด้วย
         this.profileUrl = `http://202.28.34.203:30000/upload/${this.user.profileFilename}`;
       }
     }
   }
 
   goBack() {
-    window.history.back(); // ✅ ปุ่มย้อนกลับ
+    window.history.back(); 
   }
 
   onFileSelected(event: any) {
@@ -53,7 +52,7 @@ export class Profile implements OnInit {
     const oldEmail = JSON.parse(sessionStorage.getItem('user') || '{}').email;
     let uploadedFileName = this.user.profileFilename || '';
 
-    // 📤 Upload file ถ้ามีการเปลี่ยนรูป
+
     if (this.selectedFile) {
       try {
         const formData = new FormData();
@@ -69,7 +68,7 @@ export class Profile implements OnInit {
     }
 
     try {
-      // ⚙️ ถ้าเปลี่ยนอีเมล
+
       if (oldEmail !== this.user.email.toLowerCase()) {
         const oldRef = doc(this.firestore, 'users', oldEmail.toLowerCase());
         const newRef = doc(this.firestore, 'users', this.user.email.toLowerCase());
@@ -82,7 +81,7 @@ export class Profile implements OnInit {
         }
       }
 
-      // 🔄 อัปเดต Firestore
+      
       const userRef = doc(this.firestore, 'users', this.user.email.toLowerCase());
       await setDoc(
         userRef,
@@ -97,7 +96,7 @@ export class Profile implements OnInit {
         { merge: true }
       );
 
-      // อัปเดต sessionStorage
+
       this.user.profileFilename = uploadedFileName;
       sessionStorage.setItem('user', JSON.stringify(this.user));
 

@@ -24,7 +24,7 @@ export class Register {
   profileUrl: string | null = null; // สำหรับ preview
   selectedFile: File | null = null; // เก็บไฟล์จริง
 
-  // เมื่อเลือกไฟล์
+
   onFileSelected(event: any) {
     const file = event.target.files[0];
     if (!file) return;
@@ -33,7 +33,7 @@ export class Register {
     this.profileUrl = URL.createObjectURL(file); // preview ทันที
   }
 
-  // สมัครสมาชิก
+
   async register() {
     if (!this.email || !this.password) {
       alert('กรุณากรอก email และ password');
@@ -66,7 +66,7 @@ export class Register {
       }
     }
 
-    // บันทึกข้อมูลลง Firestore
+
     await setDoc(userDocRef, {
       name: this.name,
       email: this.email,
