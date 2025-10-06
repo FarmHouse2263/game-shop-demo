@@ -20,6 +20,7 @@ export class Register {
   password = '';
   tel = '';
   address = '';
+  role = 'user';
   profileUrl: string | null = null; // สำหรับ preview
   selectedFile: File | null = null; // เก็บไฟล์จริง
 
@@ -73,6 +74,7 @@ export class Register {
       tel: this.tel,
       address: this.address,
       profileFilename: uploadedFileName,
+      role: this.role,
       createdAt: new Date()
     });
 
