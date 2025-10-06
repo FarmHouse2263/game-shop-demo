@@ -180,6 +180,36 @@ main {
     letter-spacing: 0.5px;
 }
 
+/* ปุ่ม Logout ไอคอนโปร่งใส */
+.logout-icon-only {
+    background: none;              /* ไม่มีพื้นหลัง */
+    border: none;                  /* ไม่มีขอบ */
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+    padding: 0;
+}
+
+.logout-icon-only svg {
+    width: 36px;
+    height: 36px;
+    color: rgba(75, 52, 132, 1);               /* สีแดงของไอคอน */
+}
+
+.logout-icon-only:hover svg {
+    color: rgb(96, 55, 200);                /* สีเข้มขึ้นเมื่อ hover */
+    transform: scale(1.1);
+}
+
+.logout-icon-only:active svg {
+    transform: scale(0.95);
+}
+
+
 /* Responsive */
 @media (max-width: 968px) {
     .games-grid {
