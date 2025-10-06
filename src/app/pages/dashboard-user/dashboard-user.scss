@@ -1,0 +1,200 @@
+/* Reset ทุก element */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ให้ html ครอบคลุมเต็ม viewport */
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Background gradient เต็มหน้าจอ responsive */
+body {
+    background: linear-gradient(180deg, #5b3a8f 0%, #4a2f73 25%, #3d2667 50%, #2d1b4e 75%, #1e1338 100%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+    padding: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.logo-icon {
+    width: 45px;
+    height: 45px;
+}
+.logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.logo h1 {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #5b3a8f;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* Search */
+.search-container {
+    flex: 1;
+    max-width: 400px;
+    position: relative;
+}
+.search-box {
+    width: 100%;
+    padding: 0.75rem 3rem 0.75rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #d1d5db;
+    border-radius: 25px;
+    background: white;
+    color: #374151;
+    transition: all 0.3s;
+}
+.search-box::placeholder {
+    color: #9ca3af;
+}
+.search-box:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+}
+.search-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: #9ca3af;
+    pointer-events: none;
+}
+
+/* Profile */
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.profile-label {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #5b3a8f;
+}
+.profile-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: all 0.3s;
+}
+.profile-avatar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+}
+.profile-avatar svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+}
+
+/* Main content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+/* Grid เกม 3 ต่อแถว */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 ต่อแถว */
+    gap: 2rem;
+}
+
+.game-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(0,0,0,0.3);
+}
+.game-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(139,92,246,0.4);
+}
+.game-image-container {
+    position: relative;
+    aspect-ratio: 16/8;
+    overflow: hidden;
+}
+.game-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.game-card:hover .game-image {
+    transform: scale(1.05);
+}
+.game-title {
+    padding: 1rem;
+    text-align: center;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 ต่อแถว */
+    }
+}
+
+@media (max-width: 640px) {
+    .games-grid {
+        grid-template-columns: 1fr; /* 1 ต่อแถว */
+    }
+    main {
+        padding: 2rem 1rem;
+    }
+    .profile-label {
+        font-size: 1rem;
+    }
+}

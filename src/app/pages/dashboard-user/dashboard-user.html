@@ -5,243 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game Shop - คลังเกม</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(180deg, #5b3a8f 0%, #4a2f73 50%, #2d1b4e 100%);
-            min-height: 100vh;
-        }
-
-        /* Header */
-        header {
-            background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
-            padding: 1rem 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            flex-shrink: 0;
-        }
-
-        .logo-icon {
-            width: 45px;
-            height: 45px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .logo-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .logo h1 {
-            font-size: 1.75rem;
-            font-weight: bold;
-            color: #5b3a8f;
-            letter-spacing: 2px;
-            white-space: nowrap;
-        }
-
-        /* Search Bar */
-        .search-container {
-            flex: 1;
-            max-width: 400px;
-            position: relative;
-        }
-
-        .search-box {
-            width: 100%;
-            padding: 0.75rem 3rem 0.75rem 1rem;
-            font-size: 1rem;
-            border: 2px solid #d1d5db;
-            border-radius: 25px;
-            background: white;
-            color: #374151;
-            transition: all 0.3s;
-        }
-
-        .search-box::placeholder {
-            color: #9ca3af;
-        }
-
-        .search-box:focus {
-            outline: none;
-            border-color: #7c3aed;
-            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
-        }
-
-        .search-icon {
-            position: absolute;
-            right: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 20px;
-            height: 20px;
-            color: #9ca3af;
-            pointer-events: none;
-        }
-
-        /* Profile Section */
-        .profile-section {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            flex-shrink: 0;
-        }
-
-        .profile-label {
-            font-size: 1.125rem;
-            font-weight: 600;
-            color: #5b3a8f;
-        }
-
-        .profile-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 3px solid white;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .profile-avatar:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
-        }
-
-        .profile-avatar svg {
-            width: 28px;
-            height: 28px;
-            fill: white;
-        }
-
-        /* Main Content */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
-
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .game-card {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: rgba(0, 0, 0, 0.3);
-        }
-
-        .game-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.4);
-        }
-
-        .game-image-container {
-            position: relative;
-            aspect-ratio: 16/10;
-            overflow: hidden;
-        }
-
-        .game-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .game-card:hover .game-image {
-            transform: scale(1.05);
-        }
-
-        .game-title {
-            padding: 1rem;
-            text-align: center;
-            background: rgba(0, 0, 0, 0.5);
-            color: white;
-            font-size: 1.125rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-
-        /* Responsive */
-        @media (max-width: 968px) {
-            .games-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header-container {
-                flex-wrap: wrap;
-                gap: 1rem;
-            }
-
-            .search-container {
-                order: 3;
-                flex-basis: 100%;
-                max-width: 100%;
-            }
-
-            .logo h1 {
-                font-size: 1.5rem;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .header-container {
-                padding: 0 1rem;
-            }
-
-            .games-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            main {
-                padding: 2rem 1rem;
-            }
-
-            .profile-label {
-                font-size: 1rem;
-            }
-        }
+        
     </style>
 </head>
 <body>
-    <!-- Header -->
     <header>
         <div class="header-container">
             <div class="logo">
@@ -252,10 +19,10 @@
             </div>
             
             <div class="search-container">
-                <input type="text" class="search-box" placeholder="ค้นหาเกม">
+                <input class="search-box" type="text" placeholder="ค้นหาเกม">
                 <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8"/>
-                    <path d="M21 21l-4.35-4.35"/>
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="M21 21l-4.35-4.35"></path>
                 </svg>
             </div>
 
@@ -263,44 +30,39 @@
                 <span class="profile-label">คลังเกม</span>
                 <div class="profile-avatar">
                     <svg viewBox="0 0 24 24">
-                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
                     </svg>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main>
         <div class="games-grid">
-            <!-- Game 1 -->
             <div class="game-card">
                 <div class="game-image-container">
-                    <img src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%203.png" alt="Gaming Tournament" class="game-image">
+                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%203.png" alt="Gaming Tournament">
                 </div>
                 <div class="game-title">Example</div>
             </div>
 
-            <!-- Game 2 -->
             <div class="game-card">
                 <div class="game-image-container">
-                    <img src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%204.png" alt="Skyrim" class="game-image">
+                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%204.png" alt="Skyrim">
                 </div>
                 <div class="game-title">Example</div>
             </div>
 
-            <!-- Game 3 -->
             <div class="game-card">
                 <div class="game-image-container">
-                    <img src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%205.png" alt="Haunted" class="game-image">
+                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%205.png" alt="Haunted">
                 </div>
                 <div class="game-title">Example</div>
             </div>
 
-            <!-- Game 4 -->
             <div class="game-card">
                 <div class="game-image-container">
-                    <img src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%206.png" alt="Fun Games" class="game-image">
+                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%206.png" alt="Fun Games">
                 </div>
                 <div class="game-title">Example</div>
             </div>
@@ -308,7 +70,7 @@
             <!-- Game 5 -->
             <div class="game-card">
                 <div class="game-image-container">
-                    <img src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%207.png" alt="DOTA 2" class="game-image">
+                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%207.png" alt="DOTA 2">
                 </div>
                 <div class="game-title">Example</div>
             </div>
@@ -316,7 +78,7 @@
             <!-- Game 6 -->
             <div class="game-card">
                 <div class="game-image-container">
-                    <img src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%208.png" alt="Horizon" class="game-image">
+                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%208.png" alt="Horizon">
                 </div>
                 <div class="game-title">Example</div>
             </div>
