@@ -48,7 +48,7 @@ export class Login {
       }
 
 
-      sessionStorage.setItem(
+      localStorage.setItem(
         'user',
         JSON.stringify({
           email: userData.email,

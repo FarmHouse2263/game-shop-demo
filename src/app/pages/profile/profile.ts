@@ -22,7 +22,7 @@ export class Profile implements OnInit {
   selectedFile: File | null = null;
 
   ngOnInit() {
-    const stored = sessionStorage.getItem('user');
+    const stored = localStorage.getItem('user');
     if (stored) {
       this.user = JSON.parse(stored);
 
