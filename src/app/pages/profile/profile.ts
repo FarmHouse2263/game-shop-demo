@@ -1,110 +1,89 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { Firestore, collection, doc, getDoc, getDocs, orderBy, query, updateDoc, where } from '@angular/fire/firestore';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Firestore, doc, getDoc, setDoc, deleteDoc } from '@angular/fire/firestore';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-profile',
-  standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule],
   templateUrl: './profile.html',
-  styleUrls: ['./profile.scss']
+  styleUrls: ['./profile.scss'],
+  standalone: true,
+  imports: [CommonModule, FormsModule]
 })
 export class Profile implements OnInit {
   firestore = inject(Firestore);
-  http = inject(HttpClient);
   router = inject(Router);
 
-  user: any = {};
+  user: any = { name: '', email: '', tel: '', address: '', balance: 0 };
   profileUrl: string | null = null;
-  selectedFile: File | null = null;
 
   ngOnInit() {
-    const stored = localStorage.getItem('user');
-    if (stored) {
-      this.user = JSON.parse(stored);
-
-      if (this.user.profileFilename) {
-        this.profileUrl = `http://202.28.34.203:30000/upload/${this.user.profileFilename}`;
-      }
+    const userId = sessionStorage.getItem('userId');
+    if (!userId) {
+      alert('ยังไม่ได้เข้าสู่ระบบ! กลับไปหน้า Login');
+      this.router.navigate(['/login']);
+      return;
     }
+
+    const userRef = doc(this.firestore, 'users', userId);
+    getDoc(userRef).then(snapshot => {
+      if (snapshot.exists()) {
+        this.user = snapshot.data();
+        // ถ้ามีรูป profile
+        if (this.user.profileFilename) {
+          this.profileUrl = `http://202.28.34.203:30000/upload/${this.user.profileFilename}`;
+        }
+      }
+    });
   }
 
   goBack() {
-    window.history.back(); 
+    this.router.navigate(['/dashboarduser']);
+  }
+
+  goToTopUp() {
+    this.router.navigate(['/topup']);
   }
 
   onFileSelected(event: any) {
     const file = event.target.files[0];
-    if (!file) return;
-    this.selectedFile = file;
-    this.profileUrl = URL.createObjectURL(file);
+    if (file) {
+      this.profileUrl = URL.createObjectURL(file);
+      this.user.profileFilename = file.name; // กรณีจะเก็บชื่อไฟล์ใน Firestore
+    }
   }
 
   async saveProfile() {
-    if (!this.user.email) {
-      alert('ไม่พบข้อมูลผู้ใช้');
-      return;
-    }
+    const userId = sessionStorage.getItem('userId');
+    if (!userId) return;
 
-    const oldEmail = JSON.parse(sessionStorage.getItem('user') || '{}').email;
-    let uploadedFileName = this.user.profileFilename || '';
-
-
-    if (this.selectedFile) {
-      try {
-        const formData = new FormData();
-        formData.append('file', this.selectedFile);
-
-        const uploadUrl = 'http://202.28.34.203:30000/upload';
-        const res: any = await this.http.post(uploadUrl, formData).toPromise();
-        uploadedFileName = res.filename || uploadedFileName;
-      } catch (err) {
-        console.error('❌ Upload error:', err);
-        alert('❌ ไม่สามารถอัปโหลดรูปได้');
-      }
-    }
-
-    try {
-
-      if (oldEmail !== this.user.email.toLowerCase()) {
-        const oldRef = doc(this.firestore, 'users', oldEmail.toLowerCase());
-        const newRef = doc(this.firestore, 'users', this.user.email.toLowerCase());
-
-        const oldSnap = await getDoc(oldRef);
-        if (oldSnap.exists()) {
-          const newData = { ...oldSnap.data(), email: this.user.email.toLowerCase() };
-          await setDoc(newRef, newData);
-          await deleteDoc(oldRef);
-        }
-      }
-
-      
-      const userRef = doc(this.firestore, 'users', this.user.email.toLowerCase());
-      await setDoc(
-        userRef,
-        {
-          name: this.user.name,
-          tel: this.user.tel,
-          address: this.user.address,
-          email: this.user.email,
-          profileFilename: uploadedFileName,
-          updatedAt: new Date(),
-        },
-        { merge: true }
-      );
-
-
-      this.user.profileFilename = uploadedFileName;
-      sessionStorage.setItem('user', JSON.stringify(this.user));
-
-      alert('✅ บันทึกข้อมูลสำเร็จ!');
-      this.router.navigate(['/dashboarduser']);
-    } catch (err) {
-      console.error(err);
-      alert('❌ บันทึกข้อมูลไม่สำเร็จ');
-    }
+    const userRef = doc(this.firestore, 'users', userId);
+    await updateDoc(userRef, this.user);
+    alert('อัปเดตข้อมูลสำเร็จแล้ว!');
   }
+
+  goToHistory() {
+  this.router.navigate(['/history']);
+}
+
+purchasedGames: any[] = [];
+
+
+async loadPurchasedGames(userId: string) {
+  const purchaseCol = collection(this.firestore, 'purchases');
+  const purchaseQuery = query(
+    purchaseCol,
+    where('userId', '==', userId),
+    orderBy('purchasedAt', 'desc')
+  );
+  const purchaseSnap = await getDocs(purchaseQuery);
+  this.purchasedGames = purchaseSnap.docs.map(doc => doc.data());
+}
+
+ logout() {
+    sessionStorage.removeItem('user');
+    this.router.navigate(['/login']);
+  }
+
 }

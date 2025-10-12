@@ -34,30 +34,11 @@
 
     <main>
         <div class="games-grid">
-            <div class="game-card">
-                <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%203.png" alt="Gaming Tournament">
-            </div>
+  <div class="game-card" *ngFor="let game of games$ | async">
+    <img class="game-image" [src]="game.imageUrl" [alt]="game.title">
+  </div>
+</div>
 
-            <div class="game-card">
-                <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%204.png" alt="Skyrim">
-            </div>
-
-            <div class="game-card">
-                <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%205.png" alt="Haunted">
-            </div>
-
-            <div class="game-card">
-                <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%206.png" alt="Fun Games">
-            </div>
-
-            <div class="game-card">
-                <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%207.png" alt="DOTA 2">
-            </div>
-
-            <div class="game-card">
-                <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%208.png" alt="Horizon">
-            </div>
-        </div>
     </main>
 </body>
 </html>

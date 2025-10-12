@@ -1,100 +1,57 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Shop - คลังเกม</title>
-    <style>
-        
-    </style>
-</head>
-<body>
-    <header>
-        <div class="header-container">
-            <div class="logo">
-                <div class="logo-icon">
-                    <img src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Xbox%20Controller.png" alt="Game Controller">
-                </div>
-                <h1>GAME SHOP</h1>
-            </div>
-            
-            <div class="search-container">
-                <input class="search-box" type="text" placeholder="ค้นหาเกม">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <path d="M21 21l-4.35-4.35"></path>
-                </svg>
-            </div>
+<!-- HTML Template -->
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Xbox%20Controller.png" alt="Game Controller">
+      <h1>GAME SHOP</h1>
+    </div>
 
-            <div class="profile-section">
-  <span class="profile-label">คลังเกม</span>
-
-  <div class="profile-avatar" title="โปรไฟล์ของฉัน" (click)="goToProfile()">
-    <svg viewBox="0 0 24 24">
-      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 
-           1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 
-           1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
-      
-    </svg>
+     <div class="search-filters">
+    <input type="text" placeholder="ค้นหาเกมตามชื่อ" [(ngModel)]="searchName" (ngModelChange)="onSearchNameChange($event)">
+    <select [(ngModel)]="searchCategory" (ngModelChange)="onSearchCategoryChange($event)">
+      <option value="">ทุกประเภท</option>
+      <option value="action">Action</option>
+      <option value="rpg">RPG</option>
+      <option value="puzzle">Puzzle</option>
+      <option value="sports">Sports</option>
+      <option value="adventure">Adventure</option>
+    </select>
   </div>
+  
+    <div class="profile-section">
+      <span class="profile-label">คลังเกม</span>
+      <div class="profile-avatar" title="โปรไฟล์ของฉัน" (click)="goToProfile()">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+        </svg>
+      </div>
+      <button class="logout-icon-only" title="ออกจากระบบ" (click)="logout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
 
+<main>
+  <!-- ช่องค้นหา -->
+ 
 
-  <button class="logout-icon-only" title="ออกจากระบบ" (click)="logout()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-      <polyline points="16 17 21 12 16 7"></polyline>
-      <line x1="21" y1="12" x2="9" y2="12"></line>
-    </svg>
-  </button>
-</div>
+  <div class="games-grid">
+    <ng-container *ngIf="games$ | async as games; else noGames">
+    <div class="game-card" *ngFor="let game of games" (click)="goToGameDetail(game.id)">
+      <div class="game-image-container">
+        <img class="game-image" [src]="game.imageUrl" [alt]="game.title">
+      </div>
+      <div class="game-title">{{ game.title }}</div>
+    </div>
+  </ng-container>
 
-        </div>
-    </header>
-
-    <main>
-        <div class="games-grid">
-            <div class="game-card">
-                <div class="game-image-container">
-                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%203.png" alt="Gaming Tournament">
-                </div>
-                <div class="game-title">Example</div>
-            </div>
-
-            <div class="game-card">
-                <div class="game-image-container">
-                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%204.png" alt="Skyrim">
-                </div>
-                <div class="game-title">Example</div>
-            </div>
-
-            <div class="game-card">
-                <div class="game-image-container">
-                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%205.png" alt="Haunted">
-                </div>
-                <div class="game-title">Example</div>
-            </div>
-
-            <div class="game-card">
-                <div class="game-image-container">
-                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%206.png" alt="Fun Games">
-                </div>
-                <div class="game-title">Example</div>
-            </div>
-
-            <div class="game-card">
-                <div class="game-image-container">
-                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%207.png" alt="DOTA 2">
-                </div>
-                <div class="game-title">Example</div>
-            </div>
-
-            <div class="game-card">
-                <div class="game-image-container">
-                    <img class="game-image" src="https://raw.githubusercontent.com/FarmHouse2263/imageGameShop/refs/heads/main/Rectangle%208.png" alt="Horizon">
-                </div>
-                <div class="game-title">Example</div>
-            </div>
-        </div>
-    </main>
-</body>
-</html>
+    <ng-template #noGames="">
+      <p>ยังไม่มีเกมในระบบ</p>
+    </ng-template>
+  </div>
+</main>
